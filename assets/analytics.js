@@ -1,6 +1,7 @@
 (() => {
  'use strict';
  // No cookies, localStorage, sessionStorage, fingerprinting, or visible UI.
+ if(!window.andairaAnalyticsAllowed?.())return;
  if(navigator.doNotTrack==='1'||navigator.globalPrivacyControl||navigator.webdriver)return;
  const endpoint=window.ANDAIRA_ANALYTICS_ENDPOINT || (window.ANDAIRA_CONFIG?.supabaseUrl ? window.ANDAIRA_CONFIG.supabaseUrl.replace(/\/$/,'')+'/functions/v1/andairablox/collect' : '');
  if(!endpoint||!/^https:\/\//.test(endpoint))return;
@@ -12,12 +13,12 @@
  const params=new URLSearchParams(location.search);
  let source='Directo / desconocido';
  try{const ref=new URL(document.referrer);if(ref.hostname!==location.hostname)source=ref.hostname;}catch{}
- if(params.get('utm_source'))source=params.get('utm_source').slice(0,80);
- const campaign=(params.get('utm_campaign')||'').slice(0,80);
+ if(params.get('utm_source') && /^[a-zA-Z0-9_-]{1,40}$/.test(params.get('utm_source')))source=params.get('utm_source');
+ const campaign=/^[a-zA-Z0-9_-]{1,40}$/.test(params.get('utm_campaign')||'')?params.get('utm_campaign'):'';
  function send(type,book=currentBook,value=0) {
+  if(!window.andairaAnalyticsAllowed?.())return;
   const data=JSON.stringify({id:crypto.randomUUID(),pageId,type,path,book,source,campaign,lang,value});
   // text/plain allows a cross-origin beacon without exposing a credential.
-  if(navigator.sendBeacon?.(endpoint,new Blob([data],{type:'text/plain'})))return;
   fetch(endpoint,{method:'POST',body:data,keepalive:true,credentials:'omit',referrerPolicy:'no-referrer'}).catch(()=>{});
  }
  send('pageview');
