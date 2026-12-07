@@ -1,5 +1,8 @@
 name: Auditoría SEO semanal
 on:
+  push:
+    paths:
+      - '.github/workflows/seo-semanal.yml'
   schedule:
     - cron: '20 7 * * 1'
   workflow_dispatch:
