@@ -33,3 +33,5 @@ jobs:
           name: seo-report
           path: seo-report.json
           retention-days: 30
+
+# Informe SEO solicitado el 7/12/2026
