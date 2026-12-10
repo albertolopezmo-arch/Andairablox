@@ -2,3 +2,5 @@
 
 .letter-controls .letter-check{display:flex;align-items:flex-start;gap:8px;font-weight:400}.letter-controls .letter-check input{width:auto;margin-top:5px}.letter-controls button:disabled{opacity:.6;cursor:wait}
 
+
+.christmas-home main > .letter-promo:first-child{max-width:1160px;margin:18px auto!important;width:calc(100% - 32px);box-sizing:border-box;background:#fff1df;color:#35202a;border:2px solid #d5a94f}.christmas-home .letter-promo .button{flex-shrink:0;text-align:center}.letter-page .ab-privacy-panel{print-color-adjust:exact}@media print{.letter-page .ab-privacy-panel{display:none!important}}
