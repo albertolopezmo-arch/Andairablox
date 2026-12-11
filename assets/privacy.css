@@ -30,3 +30,12 @@ body .assistant-launcher{padding:5px 10px;min-height:44px;font-size:11px;gap:5px
 }
 @media(max-width:350px){body .header,body:has(.hero) .header{padding-inline:8px!important;gap:5px}body .header .brand{font-size:19px}body .header nav.languages a{padding:4px!important}}
 @media print{.ab-menu-toggle{display:none!important}}
+/* Aviso de privacidad compacto: no tapa el contenido principal. */
+@media(max-width:600px){
+.ab-privacy-panel{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));padding:.7rem .8rem;border-radius:10px;font-size:13.5px;line-height:1.4;max-height:42vh}
+.ab-privacy-panel h2{font-size:1rem;margin:0 0 .2rem}
+.ab-privacy-panel p{margin:.25rem 0}
+.ab-privacy-actions{flex-wrap:nowrap;gap:.5rem;margin-top:.5rem}
+.ab-privacy-actions button{flex:1 1 0;min-height:44px;padding:.5rem .4rem;font-size:14px}
+}
+@media(min-width:601px){.ab-privacy-panel{max-width:620px;padding:.85rem 1rem;font-size:15px}.ab-privacy-panel h2{font-size:1.05rem}}
