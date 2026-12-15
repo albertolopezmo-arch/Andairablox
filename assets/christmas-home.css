@@ -121,3 +121,6 @@
 .christmas-home .christmas-buy::after {content:"";position:absolute;left:2px;top:-21px;width:59px;height:40px;background:url('/assets/gift-bow.svg') center/contain no-repeat;pointer-events:none;}
 .christmas-home .hero-purchase .button.christmas-buy:hover {background:#98182a!important;border-color:#98182a!important;}
 .christmas-home .feature .button {background:#b91f32!important;border-color:#b91f32!important;color:white!important;}
+
+/* Logo: "Blox" en el mismo rojo que el resto de páginas */
+.christmas-home .header .brand span,.christmas-home footer .brand span{color:#ff4a65!important}
