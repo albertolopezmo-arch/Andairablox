@@ -125,17 +125,20 @@
 /* Logo: "Blox" en el mismo rojo que el resto de páginas */
 .christmas-home .header .brand span,.christmas-home footer .brand span{color:#ff4a65!important}
 
-/* Cuenta atrás de Navidad (tarjeta de la portada), estilo reloj digital */
+/* Cuenta atrás de Navidad (tarjeta de la portada), estilo reloj de paletas */
 .christmas-home .xmas-countdown{margin-bottom:28px}
 .christmas-home .xmas-countdown-title{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#176044;margin:0 0 14px}
-.christmas-home .xmas-countdown-grid{display:flex;align-items:flex-start;justify-content:flex-start;gap:0}
-.christmas-home .xmas-cell{text-align:center;min-width:0}
-.christmas-home .xmas-num{display:block;font-weight:850;font-size:clamp(46px,11vw,92px);line-height:.95;letter-spacing:-2px;color:#176044;font-variant-numeric:tabular-nums}
-.christmas-home .xmas-sep{font-weight:850;font-size:clamp(40px,9vw,80px);line-height:.95;color:#8c1832;padding:0 clamp(2px,1vw,10px);animation:xmasBlink 1s steps(1) infinite}
-.christmas-home .xmas-label{display:block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8c1832}
-@keyframes xmasBlink{50%{opacity:.25}}
-@media (prefers-reduced-motion:reduce){.christmas-home .xmas-sep{animation:none}}
+.christmas-home .xmas-countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.8vw,16px);max-width:480px}
+.christmas-home .xmas-cell{text-align:center;min-width:0;perspective:400px}
+.christmas-home .xmas-tile{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:5/6;container-type:inline-size;border-radius:clamp(8px,1.4vw,14px);background:linear-gradient(180deg,#3a3a3a 0%,#2b2b2b 49.6%,#1c1c1c 50.4%,#262626 100%);box-shadow:0 6px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.12);overflow:hidden}
+.christmas-home .xmas-tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.55);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+.christmas-home .xmas-tile::before{content:"";position:absolute;inset:0 0 50% 0;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,0))}
+.christmas-home .xmas-num{display:block;font-family:'Arial Narrow','Roboto Condensed','Segoe UI',Arial,sans-serif;font-weight:800;font-size:clamp(34px,8vw,64px);font-size:66cqw;line-height:1;letter-spacing:-1px;color:#f2f2f2;font-variant-numeric:tabular-nums;transform:scaleX(.82);text-shadow:0 2px 3px rgba(0,0,0,.35)}
+.christmas-home .xmas-tile.flip{animation:xmasFlip .45s ease-out}
+@keyframes xmasFlip{0%{transform:rotateX(0)}40%{transform:rotateX(-80deg)}100%{transform:rotateX(0)}}
+@media (prefers-reduced-motion:reduce){.christmas-home .xmas-tile.flip{animation:none}}
+.christmas-home .xmas-label{display:block;margin-top:10px;font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#c88b43}
 .christmas-home .xmas-countdown.is-today .xmas-countdown-grid{display:block}
 .christmas-home .xmas-today{font-weight:850;font-size:clamp(34px,6vw,52px);line-height:1.05;color:#176044;margin:0 0 6px}
 .christmas-home .xmas-today-sub{margin:0;color:#8c1832;font-weight:700}
-@media (max-width:600px){.christmas-home .xmas-num{letter-spacing:-1.5px}.christmas-home .xmas-label{font-size:9px;letter-spacing:.5px}}
+@media (max-width:600px){.christmas-home .xmas-label{font-size:9px;letter-spacing:.5px;margin-top:7px}}
