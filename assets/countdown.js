@@ -15,7 +15,7 @@
   var wrap=document.createElement('div');wrap.className='xmas-countdown';
   wrap.innerHTML='<p class="xmas-countdown-title">'+T.title+'</p><div class="xmas-countdown-grid" role="timer" aria-live="off"></div>';
   var grid=wrap.querySelector('.xmas-countdown-grid');
-  var cells=[0,1,2,3].map(function(i){var d=document.createElement('div');d.className='xmas-cell';d.innerHTML='<span class="xmas-num">--</span><span class="xmas-label">'+T.u[i]+'</span>';grid.appendChild(d);return d;});
+  var cells=[0,1,2,3].map(function(i){if(i){var sep=document.createElement('span');sep.className='xmas-sep';sep.setAttribute('aria-hidden','true');sep.textContent=':';grid.appendChild(sep);}var d=document.createElement('div');d.className='xmas-cell';d.innerHTML='<span class="xmas-num">--</span><span class="xmas-label">'+T.u[i]+'</span>';grid.appendChild(d);return d;});
   if(fallback)fallback.replaceWith(wrap);else box.insertBefore(wrap,box.firstChild);
   function pad(n){return n<10?'0'+n:''+n;}
   function tick(){
@@ -23,7 +23,7 @@
     if(now>=start&&now<end){wrap.classList.add('is-today');grid.innerHTML='<p class="xmas-today">'+T.today+'</p><p class="xmas-today-sub">'+T.sub+'</p>';wrap.querySelector('.xmas-countdown-title').hidden=true;return;}
     var target=now<start?start:xmas(y+1),s=Math.max(0,Math.floor((target-now)/1000));
     var v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
-    v.forEach(function(n,i){cells[i].firstChild.textContent=i===0?String(n):pad(n);cells[i].lastChild.textContent=n===1?T.one[i]:T.u[i];});
+    v.forEach(function(n,i){cells[i].firstChild.textContent=pad(n);cells[i].lastChild.textContent=n===1?T.one[i]:T.u[i];});
     grid.setAttribute('aria-label',v[0]+' '+cells[0].lastChild.textContent+', '+v[1]+' '+cells[1].lastChild.textContent+', '+v[2]+' '+cells[2].lastChild.textContent);
     setTimeout(tick,1000-now%1000);
   }

@@ -125,14 +125,17 @@
 /* Logo: "Blox" en el mismo rojo que el resto de páginas */
 .christmas-home .header .brand span,.christmas-home footer .brand span{color:#ff4a65!important}
 
-/* Cuenta atrás de Navidad (tarjeta de la portada) */
+/* Cuenta atrás de Navidad (tarjeta de la portada), estilo reloj digital */
 .christmas-home .xmas-countdown{margin-bottom:28px}
-.christmas-home .xmas-countdown-title{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#176044;margin:0 0 12px}
-.christmas-home .xmas-countdown-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px}
-.christmas-home .xmas-cell{background:#fff;border-radius:16px;padding:14px 6px 10px;text-align:center;box-shadow:0 2px 0 #17604422}
-.christmas-home .xmas-num{display:block;font-weight:850;font-size:clamp(30px,5vw,46px);line-height:1;letter-spacing:-1.5px;color:#176044;font-variant-numeric:tabular-nums}
-.christmas-home .xmas-label{display:block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8c1832}
+.christmas-home .xmas-countdown-title{font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#176044;margin:0 0 14px}
+.christmas-home .xmas-countdown-grid{display:flex;align-items:flex-start;justify-content:flex-start;gap:0}
+.christmas-home .xmas-cell{text-align:center;min-width:0}
+.christmas-home .xmas-num{display:block;font-weight:850;font-size:clamp(46px,11vw,92px);line-height:.95;letter-spacing:-2px;color:#176044;font-variant-numeric:tabular-nums}
+.christmas-home .xmas-sep{font-weight:850;font-size:clamp(40px,9vw,80px);line-height:.95;color:#8c1832;padding:0 clamp(2px,1vw,10px);animation:xmasBlink 1s steps(1) infinite}
+.christmas-home .xmas-label{display:block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#8c1832}
+@keyframes xmasBlink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.christmas-home .xmas-sep{animation:none}}
 .christmas-home .xmas-countdown.is-today .xmas-countdown-grid{display:block}
 .christmas-home .xmas-today{font-weight:850;font-size:clamp(34px,6vw,52px);line-height:1.05;color:#176044;margin:0 0 6px}
 .christmas-home .xmas-today-sub{margin:0;color:#8c1832;font-weight:700}
-@media (max-width:600px){.christmas-home .xmas-countdown-grid{gap:6px}.christmas-home .xmas-cell{padding:10px 2px 8px;border-radius:12px}.christmas-home .xmas-label{font-size:9px;letter-spacing:.5px}}
+@media (max-width:600px){.christmas-home .xmas-num{letter-spacing:-1.5px}.christmas-home .xmas-label{font-size:9px;letter-spacing:.5px}}
