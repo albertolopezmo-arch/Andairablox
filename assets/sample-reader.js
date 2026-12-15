@@ -1,6 +1,6 @@
 (()=>{'use strict';
 const t=window.andairaText||((s)=>s);
-const pages=[{file:'halloween-muestra-1.png',name:t('Especial Halloween'),w:382,h:572},{file:'halloween-muestra-2.png',name:t('Portadilla: Andairablox, Truco o Trato'),w:360,h:537},{file:'halloween-muestra-3.png',name:t('Capítulo 1: La llegada de Halloween'),w:367,h:542},{file:'halloween-muestra-4.png',name:t('Inicio del capítulo: El viento susurraba entre los árboles'),w:355,h:538}];
+const pages=[{file:'halloween-muestra-1.webp',name:t('Especial Halloween'),w:382,h:572},{file:'halloween-muestra-2.webp',name:t('Portadilla: AndairaBlox, Truco o Trato'),w:360,h:537},{file:'halloween-muestra-3.webp',name:t('Capítulo 1: La llegada de Halloween'),w:367,h:542},{file:'halloween-muestra-4.webp',name:t('Inicio del capítulo: El viento susurraba entre los árboles'),w:355,h:538}];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('.magic-stage').forEach(stage=>{
  const book=stage.querySelector('.magic-book'),controls=stage.querySelector('.sample-controls'),dialog=stage.querySelector('.sample-dialog');if(!controls||!dialog)return;

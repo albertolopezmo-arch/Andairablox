@@ -1,4 +1,4 @@
-// Configuración pública de Supabase para Andairablox.
+// Configuración pública de Supabase para AndairaBlox.
 window.ANDAIRA_CONFIG = Object.freeze({
   supabaseUrl: 'https://armxwudysadqejsrahok.supabase.co',
   publishableKey: 'sb_publishable__npsX6Kooc82IlHSIJE0Hg_PoGIIp7l'
