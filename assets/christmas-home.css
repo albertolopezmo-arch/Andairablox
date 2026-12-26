@@ -160,3 +160,5 @@
 }
 .christmas-home .xmas-top .letter-promo-wrap { background: transparent; padding-top: 20px; }
 .christmas-home .xmas-top .hero { background: transparent; }
+
+.christmas-home .xmas-num.is-3{font-size:clamp(26px,6vw,48px);font-size:48cqw}
